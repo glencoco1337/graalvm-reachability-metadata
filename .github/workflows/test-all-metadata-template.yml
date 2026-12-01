@@ -53,6 +53,11 @@ jobs:
 
       - name: "🛠️ Setup latest native-build-tools snapshot"
         uses: ./.github/actions/setup-native-build-tools
+        with:
+          enabled-by-default: "true"
+          nbt-repo: "glencoco1337/native-build-tools"
+          nbt-ref: "feat/compatibility"
+          prefer-same-branch: "false"
 
       - name: "Restore supplied GraalVM archive"
         if: matrix.graalvmArtifact != ''
