@@ -236,9 +236,10 @@ split into deterministic utilities plus a workflow engine:
   `forge/utility_scripts/code_coverage_profile_report.py`; the profiled image
   and call-tree CSVs are produced by the `nativeTestPGOSampling` and
   `runNativeTestPGO` harness tasks (`--pgo-instrument --pgo-sampling
-  -H:PGOSamplingPeriodMicros=<micros> -H:+PrintAnalysisCallTree
-  -H:PrintAnalysisCallTreeType=CSV`, the sampling period only on a
-  toolchain that advertises it (§root/AR-test-harness); the run dumps the profile through
+  -H:PGOSamplingPeriodMicros=<micros> -H:+PGOCallingContexts
+  -H:+PrintAnalysisCallTree -H:PrintAnalysisCallTreeType=CSV`, the sampling
+  period and calling contexts only on a toolchain that advertises them
+  (§root/AR-test-harness); the run dumps the profile through
   `-XX:ProfilesDumpFile`). Profile `<`-chain contexts are leaf-first
   (`callee:bci<caller:bci`), so sampled stacks read right-to-left from the root.
 - **Identity model** — normalizes API inventory, JaCoCo, call-tree CSV, and
@@ -684,11 +685,10 @@ The Rhei template should decompose the workflow into these phases:
    (§root/AR-test-harness.8). It is also the one step here that builds a native
    image: `generateLibraryStats` measures dynamic access from a native build, so
    the stats step, not the JVM suites, sets this phase's wall clock. A native
-   build that fails degrades the coordinate's `dynamicAccess` figure to `N/A`
-   instead of failing the run, and that `N/A` replaces whatever the committed
-   stats held before. The metadata split is the same step the dynamic-access
-   workflows run at their own finalization (§AR-forge-driver-queues.2), and
-   for the same reason: metadata the
+   build that fails fails the step (§root/AR-test-harness.8), so it never
+   replaces the committed `dynamicAccess` figure. The metadata split is the
+   same step the dynamic-access workflows run at their own finalization
+   (§AR-forge-driver-queues.2), and for the same reason: metadata the
    extension suite needed only for its own helper types must not reach a
    consumer, and deciding that by hand is exactly what the task automates
    (§root/FS-metadata.2.1, §root/AR-test-harness.5). The step also fails the
@@ -1064,7 +1064,8 @@ A code coverage improvement run is successful only when all of these hold:
   uncovered, or unknown status.
 - A prompted route's only uncovered method is its target, called from a method
   JaCoCo reports covered (§AR-code-coverage-deep-navigation.2). Distance is the
-  shortest such route from a sampled frame; every other ranking preference
+  shortest such route from a recorded stack, or from a sampled frame when the
+  profile records none; every other ranking preference
   only breaks equal-distance ties (§AR-code-coverage-deep-navigation.2.2).
 - Full JSON retains every deep target and path record. Prompt Markdown contains
   at most 200 actionable methods and uses compact `Observed` /

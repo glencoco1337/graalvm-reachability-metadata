@@ -34,7 +34,8 @@
       "7.7.0.RELEASE",
       "7.8.0.RELEASE",
       "7.9.0.RELEASE",
-      "8.0.0.BETA1"
+      "8.0.0.BETA1",
+      "8.0.0.BETA2"
     ],
     "allowed-packages" : [
       "io.lettuce.core",
@@ -76,6 +77,12 @@
   },
   {
     "metadata-version" : "6.1.10.RELEASE",
+    "compatibility" : {
+      "jdk-support-end" : 29,
+      "args" : [
+        "--initialize-at-build-time=io.lettuce.core.metrics.DefaultCommandLatencyCollector$PauseDetectorWrapper$1"
+      ]
+    },
     "source-code-url" : "https://repo.maven.apache.org/maven2/io/lettuce/lettuce-core/$version$/lettuce-core-$version$-sources.jar",
     "repository-url" : "https://github.com/redis/lettuce",
     "test-code-url" : "https://github.com/redis/lettuce/tree/$version$/src/test",
