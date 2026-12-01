@@ -146,7 +146,13 @@ runs:
       run: |
         set -euo pipefail
         pushd "${{ inputs.nbt-path }}" >/dev/null
-        ./gradlew publishToMavenLocal --no-parallel --stacktrace
+        ./gradlew \
+          :utils:publishToMavenLocal \
+          :graalvm-reachability-metadata:publishToMavenLocal \
+          :junit-platform-native:publishToMavenLocal \
+          :native-gradle-plugin:publishToMavenLocal \
+          --no-parallel \
+          --stacktrace
         popd >/dev/null
 
     - id: update-catalog
