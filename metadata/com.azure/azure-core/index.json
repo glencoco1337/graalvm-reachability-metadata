@@ -4,7 +4,7 @@
     "compatibility" : {
       "jdk-support-end" : 29,
       "args" : [
-        "--initialize-at-run-time=org.slf4j.MDC"
+        "--initialize-at-build-time=org.slf4j.helpers.NOPMDCAdapter"
       ]
     },
     "source-code-url" : "https://github.com/Azure/azure-sdk-for-java/tree/azure-core_$version$/sdk/core/azure-core/src/main/java",
@@ -25,7 +25,7 @@
     "compatibility" : {
       "jdk-support-end" : 29,
       "args" : [
-        "--initialize-at-run-time=org.slf4j.MDC"
+        "--initialize-at-build-time=org.slf4j.helpers.NOPMDCAdapter"
       ]
     },
     "source-code-url" : "https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core_$version$/sdk/core/azure-core/src/main/java",
